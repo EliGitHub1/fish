@@ -34,7 +34,10 @@ function bi -d "Install a brew package"
 end
 
 function cdf -d "Interactive cd"
-    cd $(fd --type d | fzf)
+    set dir (fd --type d | fzf)
+    if test -n "$dir"
+        cd $dir
+    end
 end
 
 function ez -d "Edit a file a zoxide saved directory"
