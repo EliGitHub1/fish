@@ -82,3 +82,5 @@ test -e ~/.gen.fish && source ~/.gen.fish
 export EDITOR=nvim
 
 fish_add_path --path ~/.local/bin
+
+bind \cw backward-kill-bigword
