@@ -84,3 +84,5 @@ export EDITOR=nvim
 fish_add_path --path ~/.local/bin
 
 bind \cw backward-kill-bigword
+bind alt-shift-right forward-bigword
+bind alt-shift-left backward-bigword
