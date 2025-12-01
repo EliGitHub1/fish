@@ -1,6 +1,5 @@
 set fish_greeting
 
-set linuxbrew_dir /home/linuxbrew/
 set lima_docker $HOME/.lima/docker/sock/docker.sock
 
 test -e $lima_docker && set -gx DOCKER_HOST "unix://$lima_docker"
@@ -21,13 +20,6 @@ function retry -d "Retry a command until it succeeds"
         sleep 1
     end
 end
-
-function add_to_path
-    test -d $argv[1] && fish_add_path --path $argv[1]
-end
-
-add_to_path /home/linuxbrew/.linuxbrew/bin
-add_to_path ~/.local/share/nvim/mason/bin
 
 function bi -d "Install a brew package"
     brew search $query | fzf --preview='HOMEBREW_COLOR=1 brew info {}' | xargs brew install -q
