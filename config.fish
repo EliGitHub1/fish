@@ -68,6 +68,8 @@ alias ur="uv run"
 alias sc="sudo systemctl"
 alias sce="sudo systemctl enable --now"
 alias scs="systemctl status"
+alias oc="opencode"
+alias ca="chezmoi apply"
 
 test -e ~/.gen.fish && source ~/.gen.fish
 
