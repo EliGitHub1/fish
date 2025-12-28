@@ -11,6 +11,11 @@ if set -q SSH_AUTH_SOCK
     export SSH_AUTH_SOCK=$ssh_sock_symlink
 end
 
+if ! set -q SSH_AUTH_SOCK
+    and test -e $XDG_RUNTIME_DIR/ssh-agent.socket
+    export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/ssh-agent.socket
+end
+
 function retry -d "Retry a command until it succeeds"
     while true
         if eval $argv
