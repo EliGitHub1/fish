@@ -75,6 +75,7 @@ alias sce="sudo systemctl enable --now"
 alias scs="systemctl status"
 alias oc="opencode"
 alias ca="chezmoi apply"
+alias cu="chezmoi update -a"
 
 test -e ~/.gen.fish && source ~/.gen.fish
 
