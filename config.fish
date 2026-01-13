@@ -81,6 +81,8 @@ test -e ~/.gen.fish && source ~/.gen.fish
 
 export EDITOR=nvim
 
+export CARGO_TARGET_DIR=$HOME/cargo
+
 fish_add_path --path ~/.local/bin
 
 bind ctrl-shift-w backward-kill-bigword
