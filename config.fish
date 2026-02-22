@@ -63,7 +63,6 @@ end
 alias ls="lsd -l"
 alias yt-mp3="yt-dlp -x --audio-format mp3 --no-playlist"
 alias st="starship toggle"
-alias zj="zellij"
 alias za="zellij attach -c"
 alias ze="zellij edit"
 alias zlg="zellij run -f -- lazygit"
