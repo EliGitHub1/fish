@@ -75,6 +75,14 @@ alias scs="systemctl status"
 alias oc="opencode"
 alias ca="chezmoi apply"
 alias cu="chezmoi update -a"
+alias di="difit"
+alias diw="difit working"
+alias dis="difit staged"
+
+function dib -d "Diff current branch from its base"
+    set -l base (git merge-base HEAD @{u} 2>/dev/null; or git merge-base HEAD (git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null | string replace 'refs/remotes/' ''))
+    difit @ $base
+end
 
 test -e ~/.gen.fish && source ~/.gen.fish
 
