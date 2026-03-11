@@ -96,3 +96,5 @@ bind ctrl-shift-w backward-kill-bigword
 bind alt-shift-backspace backward-kill-bigword
 bind alt-shift-right forward-bigword
 bind alt-shift-left backward-bigword
+
+fish_config theme choose "Catppuccin Mocha"
