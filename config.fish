@@ -78,6 +78,7 @@ alias cu="chezmoi update -a"
 alias di="difit"
 alias diw="difit working"
 alias dis="difit staged"
+alias zj=zellij
 
 function dib -d "Diff current branch from its base"
     set -l base (git merge-base HEAD @{u} 2>/dev/null; or git merge-base HEAD (git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null | string replace 'refs/remotes/' ''))
