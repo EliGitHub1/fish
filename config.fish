@@ -66,8 +66,9 @@ alias diw="difit working"
 alias dis="difit staged"
 alias zj=zellij
 
-alias tz="tv zoxide"
-alias tg="tv git-log"
+alias tvz="tv zoxide"
+alias tvg="tv git-log"
+alias tvr="tv recent-files"
 
 function tz
     set -l dir (tv --keybindings='enter="confirm_selection"' zoxide)
