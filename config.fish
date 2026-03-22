@@ -26,38 +26,24 @@ function retry -d "Retry a command until it succeeds"
     end
 end
 
-function bi -d "Install a brew package"
-    brew search $query | fzf --preview='HOMEBREW_COLOR=1 brew info {}' | xargs brew install -q
-end
-
 function cdf -d "Interactive cd"
-    set dir (fd --type d | fzf)
-    if test -n "$dir"
+    set -l dir (tv --keybindings='enter="confirm_selection"' dirs)
+    if test -n $dir
         cd $dir
     end
 end
 
 function ez -d "Edit a file a zoxide saved directory"
-    cd $(zoxide query -i)
-    nvim $(fd |fzf)
+    cd $(tv --keybindings='enter="confirm_selection"' zoxide)
+    nvim $(tv --keybindings='enter="confirm_selection"' files)
 end
 
 function ef -d "Edit a file in the current directory"
-    nvim $(fd |fzf)
+    nvim $(tv --keybindings='enter="confirm_selection"' files)
 end
 
 function erg -d "Edit files matching a query"
     nvim $(rg -l $argv[1])
-end
-
-function es -d "Edit a file in the source directory"
-    cd ~/src
-    nvim $(fd |fzf)
-end
-
-function ag -d "Ask auggie for help"
-    auggie --print $argv[1] >~/auggie.md
-    nvim ~/auggie.md
 end
 
 alias ls="lsd -l"
@@ -82,6 +68,13 @@ alias zj=zellij
 
 alias tz="tv zoxide"
 alias tg="tv git-log"
+
+function tz
+    set -l dir (tv --keybindings='enter="confirm_selection"' zoxide)
+    if test -n $dir
+        cd $dir
+    end
+end
 
 function dib -d "Diff current branch from its base"
     set -l base (git merge-base HEAD @{u} 2>/dev/null; or git merge-base HEAD (git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null | string replace 'refs/remotes/' ''))
